@@ -35,6 +35,7 @@ for (const rel of files) {
 
 const commentOnly = `<!-- do not enable com.apple.security.app-sandbox -->
 <plist><dict>
+<key>com.apple.security.device.audio-input</key><true/>
 <key>com.apple.security.cs.allow-jit</key><true/>
 <key>com.apple.security.cs.allow-unsigned-executable-memory</key><true/>
 </dict></plist>`;
@@ -47,6 +48,7 @@ check(
 const sandboxed = `<?xml version="1.0"?>
 <plist><dict>
 <key>com.apple.security.app-sandbox</key><true/>
+<key>com.apple.security.device.audio-input</key><true/>
 <key>com.apple.security.cs.allow-jit</key><true/>
 <key>com.apple.security.cs.allow-unsigned-executable-memory</key><true/>
 </dict></plist>`;
@@ -54,6 +56,13 @@ check(
   "App Sandbox is rejected",
   entitlementProblems(sandboxed).includes("forbidden com.apple.security.app-sandbox"),
   entitlementProblems(sandboxed).join(", ")
+);
+
+const noMicrophone = commentOnly.replace("<key>com.apple.security.device.audio-input</key><true/>\n", "");
+check(
+  "a missing microphone permission is rejected",
+  entitlementProblems(noMicrophone).includes("missing com.apple.security.device.audio-input"),
+  entitlementProblems(noMicrophone).join(", ")
 );
 
 if (failed) process.exit(1);

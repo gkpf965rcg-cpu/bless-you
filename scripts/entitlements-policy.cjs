@@ -1,6 +1,8 @@
 "use strict";
 
+// Hardened Runtime blocks the microphone without audio-input, sandboxed or not.
 const REQUIRED = [
+  "com.apple.security.device.audio-input",
   "com.apple.security.cs.allow-jit",
   "com.apple.security.cs.allow-unsigned-executable-memory"
 ];
